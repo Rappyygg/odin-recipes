@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odin Recipes</title>
+</head>
+<body>
+
+    <header>
+        <h1>Odin Recipes</h1>
+        <p>Simple, delicious, and homemade recipes for everyone!</p>
+
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="#recipes">Our Recipes</a> |
+            <a href="#overview">Recipe Overview</a> |
+            <a href="#feedback">Feedback</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <!-- Welcome Section -->
+        <section>
+            <h2>Welcome to Odin Recipes!</h2>
+
+            <p>
+                Welcome to Odin Recipes! Discover easy and delicious
+                recipes that you can prepare at home. Whether you are
+                cooking for yourself or your family, we have something
+                for you!
+            </p>
+        </section>
+
+        <hr>
+
+        <!-- Recipes Section -->
+        <section id="recipes">
+            <h2>Our Recipes</h2>
+
+            <p>
+                Explore our collection of homemade recipes.
+                Click a picture or recipe name to see the full instructions.
+            </p>
+
+            <ul>
+                <li>
+                    <a href="recipe/chicken-adobo.html">
+                        <img src="images/chicken-adobo.jpg"
+                             alt="Chicken Adobo"
+                             width="200">
+                        <br>
+                        Chicken Adobo
+                    </a>
+                </li>
+
+                <br>
+
+                <li>
+                    <a href="recipe/spaghetti.html">
+                        <img src="images/spaghetti.jpg"
+                             alt="Filipino Spaghetti"
+                             width="200">
+                        <br>
+                        Filipino Spaghetti
+                    </a>
+                </li>
+
+                <br>
+
+                <li>
+                    <a href="recipe/pancakes.html">
+                        <img src="images/pancakes.jpg"
+                             alt="Homemade Pancakes"
+                             width="200">
+                        <br>
+                        Homemade Pancakes
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- Recipe Overview Table -->
+        <section id="overview">
+            <h2>Recipe Overview</h2>
+
+            <p>Here is a quick overview of our available recipes.</p>
+
+            <table border="1" cellpadding="10">
+                <thead>
+                    <tr>
+                        <th>Recipe</th>
+                        <th>Category</th>
+                        <th>Main Ingredient</th>
+                        <th>Recipe Link</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Chicken Adobo</td>
+                        <td>Main Dish</td>
+                        <td>Chicken</td>
+                        <td>
+                            <a href="recipe/chicken-adobo.html">
+                                View Recipe
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Filipino Spaghetti</td>
+                        <td>Pasta</td>
+                        <td>Spaghetti</td>
+                        <td>
+                            <a href="recipe/spaghetti.html">
+                                View Recipe
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Homemade Pancakes</td>
+                        <td>Breakfast</td>
+                        <td>Flour</td>
+                        <td>
+                            <a href="recipe/pancakes.html">
+                                View Recipe
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <hr>
+
+        <!-- Feedback Section -->
+        <section id="feedback">
+            <h2>We Value Your Feedback!</h2>
+
+            <p>
+                Have you tried one of our recipes?
+                Share your thoughts and let us know what you think!
+            </p>
+
+            <form id="feedbackForm">
+
+                <p>
+                    <label for="name">Your Name:</label><br>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="Enter your name"
+                           required>
+                </p>
+
+                <p>
+                    <label for="recipeChoice">Which recipe did you try?</label><br>
+
+                    <select id="recipeChoice" name="recipe" required>
+                        <option value="">Select a recipe</option>
+                        <option value="Chicken Adobo">Chicken Adobo</option>
+                        <option value="Filipino Spaghetti">Filipino Spaghetti</option>
+                        <option value="Homemade Pancakes">Homemade Pancakes</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="rating">How would you rate our website?</label><br>
+
+                    <select id="rating" name="rating" required>
+                        <option value="">Select a rating</option>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="3">3 - Good</option>
+                        <option value="2">2 - Needs Improvement</option>
+                        <option value="1">1 - Poor</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="comments">Your Comments:</label><br>
+
+                    <textarea id="comments"
+                              name="comments"
+                              rows="5"
+                              cols="40"
+                              placeholder="Write your feedback here..."></textarea>
+                </p>
+
+                <button type="submit">Submit Feedback</button>
+
+            </form>
+
+            <p id="thankYouMessage"></p>
+        </section>
+
+    </main>
+
+    <hr>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Odin Recipes. All rights reserved.</p>
+        <p>Made with care for everyone who loves cooking!</p>
+
+        <a href="#top">Back to Top</a>
+    </footer>
+
+    <!-- Feedback JavaScript -->
+    <script>
+        const feedbackForm = document.getElementById("feedbackForm");
+        const thankYouMessage = document.getElementById("thankYouMessage");
+
+        feedbackForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+
+            thankYouMessage.textContent =
+                "Thank you, " + name + "! Your feedback has been received.";
+
+            feedbackForm.reset();
+        });
+    </script>
+
+</body>
+</html>
